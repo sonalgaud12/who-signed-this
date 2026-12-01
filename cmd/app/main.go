@@ -9,8 +9,8 @@ import (
 
 // The only two lines that differ between the broken and the fixed build.
 const (
-	background = "#E05845"
-	headline   = "✗  CHECKOUT IS DOWN"
+	background = "#0DA99E"
+	headline   = "✓  CHECKOUT IS UP"
 )
 
 // buildID is stamped in by ko via ldflags (see .ko.yaml); a BUILD_ID env var overrides it.
