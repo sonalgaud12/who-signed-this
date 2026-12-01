@@ -23,10 +23,12 @@ jobs:
       - uses: ko-build/setup-ko@v0.9
       - uses: sigstore/cosign-installer@v3
       - id: build
+        env:
+          BUILD_ID: ci-debug.yaml@${{ github.ref_name }}
         run: |
           IMG=$(ko build ./cmd/app --bare --tags debug --sbom=none)
           echo "image=$IMG" >> "$GITHUB_OUTPUT"
       - run: |
-          cosign sign --yes \
+          cosign sign --yes --new-bundle-format=false --use-signing-config=false \
             "${{ steps.build.outputs.image }}"
       - run: echo "Signed \`${{ steps.build.outputs.image }}\`" >> "$GITHUB_STEP_SUMMARY"

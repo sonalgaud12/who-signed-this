@@ -6,3 +6,10 @@ defaultBaseImage: cgr.dev/chainguard/static@sha256:599c3cd7597b84aa149c4282beecc
 defaultPlatforms:
   - linux/amd64
   - linux/arm64
+# BUILD_ID (set by each workflow to <workflow file>@<ref>) is stamped into the binary,
+# so the page shows which pipeline built the pod serving it.
+builds:
+  - id: app
+    main: ./cmd/app
+    ldflags:
+      - -X main.buildID={{.Env.BUILD_ID}}
