@@ -22,6 +22,10 @@ jobs:
           go-version-file: go.mod
       - uses: ko-build/setup-ko@v0.9      # sets KO_DOCKER_REPO=ghcr.io/<owner>/<repo> and logs in
       - uses: sigstore/cosign-installer@v3
+        with:
+          # cosign >= 3 signs Sigstore bundles (OCI referrers) by default and no longer accepts
+          # --new-bundle-format=false; v2.6 still writes the classic .sig the keyless attestor verifies.
+          cosign-release: 'v2.6.0'
 
       - name: Build + push (reproducible)
         id: build
@@ -36,7 +40,7 @@ jobs:
         # Kyverno attestor type (SigstoreBundle) or force the classic format as here.
         # Whatever you pick, use the same thing you run at Sabi.
         run: |
-          cosign sign --yes --new-bundle-format=false --use-signing-config=false \
+          cosign sign --yes \
             "${{ steps.build.outputs.image }}"
 
       - run: echo "Signed \`${{ steps.build.outputs.image }}\`" >> "$GITHUB_STEP_SUMMARY"
